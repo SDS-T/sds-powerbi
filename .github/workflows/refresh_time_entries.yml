@@ -1,7 +1,7 @@
 name: Refresh time_entries.xlsx
 on:
   schedule:
-    - cron: '15 23 * * *'
+    - cron: '30 15 * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - run: pip install requests pandas openpyxl python-dotenv
+      - run: pip install requests pandas python-dotenv
 
       - name: Fetch & write Excel
         env:
