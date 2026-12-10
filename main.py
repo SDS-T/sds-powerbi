@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import requests
 import base64
 import os
@@ -34,7 +35,7 @@ def fetch_time_entries():
     
     while True:
         params = {
-            "conditions": 'department/id=17',
+            "conditions": f"department/id=17 and dateEntered >= [{datetime.now(timezone.utc).year}-01-01T00:00:00Z]",
             "page": page,
             "pageSize": page_size
         }
