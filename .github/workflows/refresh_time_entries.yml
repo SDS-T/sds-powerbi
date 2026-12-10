@@ -1,0 +1,36 @@
+name: Refresh time_entries.xlsx
+on:
+  schedule:
+    - cron: '15 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install requests pandas openpyxl python-dotenv
+
+      - name: Fetch & write Excel
+        env:
+          CW_COMPANY_ID:   ${{ secrets.CW_COMPANY_ID }}
+          CW_PUBLIC_KEY:   ${{ secrets.CW_PUBLIC_KEY }}
+          CW_PRIVATE_KEY:  ${{ secrets.CW_PRIVATE_KEY }}
+          CW_CLIENT_ID:    ${{ secrets.CW_CLIENT_ID }}
+        run: python main.py
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add time_entries.xlsx
+          git commit -m "chore: refresh time_entries.xlsx" || echo "No changes"
+          git push
