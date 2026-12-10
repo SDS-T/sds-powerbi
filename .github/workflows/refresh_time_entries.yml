@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - run: pip install requests pandas python-dotenv
+      - run: pip install requests pandas openpyxl python-dotenv
 
       - name: Fetch & write Excel
         env:
