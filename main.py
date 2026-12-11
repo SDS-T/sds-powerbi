@@ -62,4 +62,4 @@ filtered_time_entries["member"] = filtered_time_entries["member"].str["name"]
 filtered_time_entries["location"] = filtered_time_entries["location"].str["name"]
 filtered_time_entries["ticket"] = filtered_time_entries["ticket"].str["id"]
 filtered_time_entries["agreement"] = filtered_time_entries["agreement"].str["name"]
-filtered_time_entries.to_excel("time_entries.xlsx", index=False)
+filtered_time_entries.to_excel("time_entries.xlsx", index=False, sheet_name="time_entries")
